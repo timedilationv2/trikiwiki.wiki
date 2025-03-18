@@ -1,11 +1,11 @@
-#!/bin/bash
+#!/bin/zsh
 
-# Ensure we are in the correct directory
+# Ensure script runs in the correct directory
 cd "$(dirname "$0")"
 
 # Get a sorted list of Markdown files
 MD_FILES=($(ls -1 *.md | sort))
-TOTAL_FILES=${#MD_FILES[@]}
+TOTAL_FILES=${#MD_FILES}
 
 # Function to update navigation in Markdown files
 update_md_file() {
@@ -30,11 +30,11 @@ update_md_file() {
     echo "$NAVIGATION" >> "$file"
 }
 
-# Loop through all Markdown files and chain them
-for ((i=0; i<TOTAL_FILES; i++)); do
-    FILE="${MD_FILES[i]}"
-    PREV_FILE="${MD_FILES[i-1]:-index.md}"
-    NEXT_FILE="${MD_FILES[i+1]:-index.md}"
+# Loop through Markdown files and chain navigation
+for ((i=1; i<=TOTAL_FILES; i++)); do
+    FILE="${MD_FILES[i-1]}"
+    PREV_FILE="${MD_FILES[i-2]:-index.md}"
+    NEXT_FILE="${MD_FILES[i]:-index.md}"
     update_md_file "$FILE" "$PREV_FILE" "$NEXT_FILE"
 done
 

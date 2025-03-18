@@ -18,3 +18,8 @@
    ```bash
    git clone https://github.com/timedilationv2/trikiwiki.git
    cd trikiwiki/wiki
+<p align="center">
+  <a href="index.md" style="display:inline-block; padding: 10px 15px; margin: 5px; background-color:#3498DB; color: white; text-decoration: none; border-radius: 5px;">Home</a>
+  <a href="index.md" style="display:inline-block; padding: 10px 15px; margin: 5px; background-color:#E74C3C; color: white; text-decoration: none; border-radius: 5px;">⬅ Previous</a>
+  <a href="index.md" style="display:inline-block; padding: 10px 15px; margin: 5px; background-color:#2ECC71; color: white; text-decoration: none; border-radius: 5px;">Next ➡</a>
+</p>
